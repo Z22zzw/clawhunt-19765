@@ -1,0 +1,133 @@
+{
+  "base_url": "http://127.0.0.1:8080",
+  "total": 6,
+  "passed": 6,
+  "failed": 0,
+  "verdict": "PASS",
+  "checks": [
+    {
+      "name": "healthz_ok",
+      "status": "PASS",
+      "detail": "status=ok cutoff_minutes=120 latency_ms=40.0"
+    },
+    {
+      "name": "legacy_schedule_and_cards_regression",
+      "status": "PASS",
+      "detail": "classes=6 mem001_credits=10 unknown_404=ok"
+    },
+    {
+      "name": "waitlist_fifo_and_promotion",
+      "status": "PASS",
+      "detail": "fifo_order=[MEM-003->MEM-004] remaining=[MEM-005] capacity_invariant=ok"
+    },
+    {
+      "name": "overlap_conflict_409_and_adjacent_ok",
+      "status": "PASS",
+      "detail": "overlap_status=409 adjacent_status=201"
+    },
+    {
+      "name": "cutoff_window_exact_boundary",
+      "status": "PASS",
+      "detail": "cutoff=120m exact_boundary=200 inside_1s=409 force_penalty=LATE_CANCELLED(credits=9)"
+    },
+    {
+      "name": "concurrency_30_for_3_seats_and_p95",
+      "status": "PASS",
+      "detail": "confirmed=3 waitlisted=27 p95=13.20ms (<150.0ms) fifo_promote=ok"
+    }
+  ],
+  "samples": {
+    "healthz": {
+      "status": 200,
+      "body": {
+        "cutoff_minutes": 120,
+        "dependencies": {
+          "booking_service": "ok",
+          "waitlist_worker": "ok"
+        },
+        "seed": 19765,
+        "service": "class-api",
+        "status": "ok"
+      },
+      "latency_ms": 40.04
+    },
+    "legacy_cards": {
+      "status": 200,
+      "body": {
+        "cards": [
+          {
+            "card_id": "CARD-001",
+            "member_id": "MEM-001",
+            "plan_name": "10-Class Flex Pack",
+            "total_credits": 10,
+            "remaining_credits": 10,
+            "status": "ACTIVE"
+          }
+        ],
+        "member_id": "MEM-001",
+        "member_name": "Member 001"
+      }
+    },
+    "cancel_and_promote": {
+      "status": 200,
+      "body": {
+        "booking": {
+          "id": "BK-00001",
+          "class_id": "CLS-YOGA-01",
+          "member_id": "MEM-001",
+          "card_id": "CARD-001",
+          "status": "CANCELLED",
+          "waitlist_position": 0,
+          "penalty_applied": false,
+          "created_at": "2026-12-28T12:29:43.187605484Z",
+          "updated_at": "2026-12-28T12:29:43.196884774Z"
+        },
+        "penalty_applied": false,
+        "credit_refunded": 1,
+        "promoted_booking_id": "BK-00003",
+        "promoted_member_id": "MEM-003"
+      }
+    },
+    "overlap_409": {
+      "status": 409,
+      "body": {
+        "code": "TIME_SLOT_CONFLICT",
+        "message": "member has an overlapping class booking"
+      }
+    },
+    "cutoff_locked_409": {
+      "status": 409,
+      "body": {
+        "code": "CANCEL_LOCKED_WITHIN_CUTOFF",
+        "message": "free cancellation is locked within cutoff window; pass force_penalty=true to forfeit 1 credit",
+        "cutoff_minutes": 120,
+        "penalty_credits": 1
+      }
+    },
+    "late_cancel_penalty": {
+      "status": 200,
+      "body": {
+        "booking": {
+          "id": "BK-00002",
+          "class_id": "CLS-BOUNDARY-01",
+          "member_id": "MEM-008",
+          "card_id": "CARD-008",
+          "status": "LATE_CANCELLED",
+          "waitlist_position": 0,
+          "penalty_applied": true,
+          "created_at": "2026-12-28T12:29:43.21353921Z",
+          "updated_at": "2026-12-28T13:29:44Z"
+        },
+        "penalty_applied": true,
+        "credit_refunded": 0
+      }
+    },
+    "concurrency_summary": {
+      "total_requests": 30,
+      "confirmed": 3,
+      "waitlisted": 27,
+      "p95_ms": 13.2,
+      "max_ms": 15.1
+    }
+  }
+}

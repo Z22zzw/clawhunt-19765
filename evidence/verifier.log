@@ -1,0 +1,34 @@
+=== curl -i http://127.0.0.1:8080/healthz ===
+HTTP/1.1 200 OK
+Content-Type: application/json
+Date: Mon, 28 Dec 2026 12:29:43 GMT
+Content-Length: 135
+
+{"cutoff_minutes":120,"dependencies":{"booking_service":"ok","waitlist_worker":"ok"},"seed":19765,"service":"class-api","status":"ok"}
+
+=== python3 verifier/run_blackbox.py --base-url http://127.0.0.1:8080 ===
+[PASS] healthz_ok: status=ok cutoff_minutes=120 latency_ms=40.0
+[PASS] legacy_schedule_and_cards_regression: classes=6 mem001_credits=10 unknown_404=ok
+[PASS] waitlist_fifo_and_promotion: fifo_order=[MEM-003->MEM-004] remaining=[MEM-005] capacity_invariant=ok
+[PASS] overlap_conflict_409_and_adjacent_ok: overlap_status=409 adjacent_status=201
+[PASS] cutoff_window_exact_boundary: cutoff=120m exact_boundary=200 inside_1s=409 force_penalty=LATE_CANCELLED(credits=9)
+[PASS] concurrency_30_for_3_seats_and_p95: confirmed=3 waitlisted=27 p95=13.20ms (<150.0ms) fifo_promote=ok
+BLACKBOX:PASS (6/6)
+
+=== (cd reference && go test -race -count=1 -v ./...) ===
+?   	clawhunt-19765/gym-booking/cmd/booking-service	[no test files]
+?   	clawhunt-19765/gym-booking/cmd/class-api	[no test files]
+?   	clawhunt-19765/gym-booking/cmd/waitlist-worker	[no test files]
+?   	clawhunt-19765/gym-booking/internal/config	[no test files]
+?   	clawhunt-19765/gym-booking/internal/model	[no test files]
+?   	clawhunt-19765/gym-booking/internal/store	[no test files]
+=== RUN   TestWaitlistFIFOPromotionAndPersistence
+--- PASS: TestWaitlistFIFOPromotionAndPersistence (0.02s)
+=== RUN   TestTimeSlotOverlapConflictAndAdjacentAllowed
+--- PASS: TestTimeSlotOverlapConflictAndAdjacentAllowed (0.01s)
+=== RUN   TestCutoffWindowBoundaryAndPenalty
+--- PASS: TestCutoffWindowBoundaryAndPenalty (0.01s)
+=== RUN   TestConcurrency30MembersFor3Seats
+--- PASS: TestConcurrency30MembersFor3Seats (0.06s)
+PASS
+ok  	clawhunt-19765/gym-booking/internal/httpapi	1.124s

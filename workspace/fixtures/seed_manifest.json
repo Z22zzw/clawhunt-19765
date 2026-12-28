@@ -1,0 +1,62 @@
+{
+  "seed": 19765,
+  "description": "Deterministic sanitized gym group-class fixture (synthetic member IDs MEM-001..MEM-040, zero PII)",
+  "members_count": 40,
+  "default_card_credits": 10,
+  "classes": [
+    {
+      "id": "CLS-YOGA-01",
+      "title": "Morning Vinyasa Flow",
+      "instructor": "Coach Lin",
+      "studio": "Studio A",
+      "start_offset_minutes": 240,
+      "duration_minutes": 60,
+      "capacity": 2
+    },
+    {
+      "id": "CLS-OVERLAP-01",
+      "title": "Core Pilates Express",
+      "instructor": "Coach Chen",
+      "studio": "Studio B",
+      "start_offset_minutes": 270,
+      "duration_minutes": 60,
+      "capacity": 5
+    },
+    {
+      "id": "CLS-ADJACENT-01",
+      "title": "Stretch & Mobility",
+      "instructor": "Coach Zhao",
+      "studio": "Studio A",
+      "start_offset_minutes": 300,
+      "duration_minutes": 60,
+      "capacity": 5
+    },
+    {
+      "id": "CLS-RACE-01",
+      "title": "HIIT Sprint Lab",
+      "instructor": "Coach Wu",
+      "studio": "Studio C",
+      "start_offset_minutes": 300,
+      "duration_minutes": 60,
+      "capacity": 3
+    },
+    {
+      "id": "CLS-LOCKED-01",
+      "title": "Spinning Burn",
+      "instructor": "Coach Sun",
+      "studio": "Cycle Room",
+      "start_offset_minutes": 90,
+      "duration_minutes": 60,
+      "capacity": 3
+    },
+    {
+      "id": "CLS-BOUNDARY-01",
+      "title": "Kettlebell Conditioning",
+      "instructor": "Coach Zhou",
+      "studio": "Functional Zone",
+      "start_offset_minutes": 180,
+      "duration_minutes": 60,
+      "capacity": 3
+    }
+  ]
+}

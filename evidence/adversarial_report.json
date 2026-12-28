@@ -1,0 +1,79 @@
+{
+  "adversarial_caught": 5,
+  "adversarial_total": 5,
+  "equivalent_pass": 2,
+  "equivalent_total": 2,
+  "verdict": "PASS",
+  "cases": [
+    {
+      "name": "adv_cancel_no_release",
+      "kind": "adversarial",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "ok": true,
+      "failed_checks": [
+        "waitlist_fifo_and_promotion",
+        "concurrency_30_for_3_seats_and_p95",
+        "restart_persistence:waitlist lost on restart! expected promoted_member_id=MEM-003, got {'booking': {'id': 'SQ-00001', 'class_id': 'CLS-YOGA-01', 'member_id': 'MEM-001', 'card_id': 'CARD-001', 'status': 'CANCELLED', 'waitlist_position': 0, 'penalty_applied': False, 'created_at': '2026-12-28T12:29:44Z', 'updated_at': '2026-12-28T12:29:44Z'}, 'penalty_applied': False, 'credit_refunded': 1, 'promoted_booking_id': '', 'promoted_member_id': ''}"
+      ]
+    },
+    {
+      "name": "adv_inmemory_waitlist_lost_on_restart",
+      "kind": "adversarial",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "ok": true,
+      "failed_checks": [
+        "restart_persistence:waitlist lost on restart! expected promoted_member_id=MEM-003, got {'booking': {'id': 'SQ-00001', 'class_id': 'CLS-YOGA-01', 'member_id': 'MEM-001', 'card_id': 'CARD-001', 'status': 'CANCELLED', 'waitlist_position': 0, 'penalty_applied': False, 'created_at': '2026-12-28T12:29:45Z', 'updated_at': '2026-12-28T12:29:45Z'}, 'penalty_applied': False, 'credit_refunded': 1, 'promoted_booking_id': '', 'promoted_member_id': ''}"
+      ]
+    },
+    {
+      "name": "adv_no_overlap_check",
+      "kind": "adversarial",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "ok": true,
+      "failed_checks": [
+        "overlap_conflict_409_and_adjacent_ok"
+      ]
+    },
+    {
+      "name": "adv_over_capacity_promotion",
+      "kind": "adversarial",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "ok": true,
+      "failed_checks": [
+        "waitlist_fifo_and_promotion",
+        "concurrency_30_for_3_seats_and_p95",
+        "restart_persistence:"
+      ]
+    },
+    {
+      "name": "adv_missing_cutoff_lock",
+      "kind": "adversarial",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "ok": true,
+      "failed_checks": [
+        "cutoff_window_exact_boundary"
+      ]
+    },
+    {
+      "name": "equiv_alt_python_sqlite_impl",
+      "kind": "equivalent",
+      "expected": "PASS",
+      "actual": "PASS",
+      "ok": true,
+      "failed_checks": []
+    },
+    {
+      "name": "equiv_go_custom_cutoff_90m_port_18080",
+      "kind": "equivalent",
+      "expected": "PASS",
+      "actual": "PASS",
+      "ok": true,
+      "failed_checks": []
+    }
+  ]
+}

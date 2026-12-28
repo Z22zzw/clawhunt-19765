@@ -1,0 +1,10 @@
+[smoke_3runs] NOTICE: Docker engine not installed in this container; running 3 clean local builds of the 3 Go microservices (booking-service:8081 + waitlist-worker:8082 + class-api:8080) with file-backed persistence.
+=== Local Clean Run 1/3 ===
+RESET:OK {"seed":19765,"status":"reset"}
+SMOKE:PASS run=1/3
+=== Local Clean Run 2/3 ===
+RESET:OK {"seed":19765,"status":"reset"}
+SMOKE:PASS run=2/3
+=== Local Clean Run 3/3 ===
+RESET:OK {"seed":19765,"status":"reset"}
+SMOKE:PASS run=3/3

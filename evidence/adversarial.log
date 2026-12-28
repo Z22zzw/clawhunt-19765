@@ -1,0 +1,50 @@
+[PASS] healthz_ok: status=ok cutoff_minutes=120 latency_ms=1.1
+[PASS] legacy_schedule_and_cards_regression: classes=6 mem001_credits=10 unknown_404=ok
+[FAIL] waitlist_fifo_and_promotion: expected MEM-003 promoted, got {'booking': {'id': 'SQ-00001', 'class_id': 'CLS-YOGA-01', 'member_id': 'MEM-001', 'card_id': 'CARD-001', 'status': 'CANCELLED', 'waitlist_position': 0, 'penalty_applied': False, 'created_at': '2026-12-28T12:29:44Z', 'updated_at': '2026-12-28T12:29:44Z'}, 'penalty_applied': False, 'credit_refunded': 1, 'promoted_booking_id': '', 'promoted_member_id': ''}
+[PASS] overlap_conflict_409_and_adjacent_ok: overlap_status=409 adjacent_status=201
+[PASS] cutoff_window_exact_boundary: cutoff=120m exact_boundary=200 inside_1s=409 force_penalty=LATE_CANCELLED(credits=9)
+[FAIL] concurrency_30_for_3_seats_and_p95: expected first FIFO SQ-00004 promoted, got {'booking': {'id': 'SQ-00002', 'class_id': 'CLS-RACE-01', 'member_id': 'MEM-011', 'card_id': 'CARD-011', 'status': 'CANCELLED', 'waitlist_position': 0, 'penalty_applied': False, 'created_at': '2026-12-28T12:29:44Z', 'updated_at': '2026-12-28T12:29:44Z'}, 'penalty_applied': False, 'credit_refunded': 1, 'promoted_booking_id': '', 'promoted_member_id': ''}
+[ADV] adv_cancel_no_release: expected=FAIL actual=FAIL ok=True caught=['waitlist_fifo_and_promotion', 'concurrency_30_for_3_seats_and_p95', "restart_persistence:waitlist lost on restart! expected promoted_member_id=MEM-003, got {'booking': {'id': 'SQ-00001', 'class_id': 'CLS-YOGA-01', 'member_id': 'MEM-001', 'card_id': 'CARD-001', 'status': 'CANCELLED', 'waitlist_position': 0, 'penalty_applied': False, 'created_at': '2026-12-28T12:29:44Z', 'updated_at': '2026-12-28T12:29:44Z'}, 'penalty_applied': False, 'credit_refunded': 1, 'promoted_booking_id': '', 'promoted_member_id': ''}"]
+[PASS] healthz_ok: status=ok cutoff_minutes=120 latency_ms=1.3
+[PASS] legacy_schedule_and_cards_regression: classes=6 mem001_credits=10 unknown_404=ok
+[PASS] waitlist_fifo_and_promotion: fifo_order=[MEM-003->MEM-004] remaining=[MEM-005] capacity_invariant=ok
+[PASS] overlap_conflict_409_and_adjacent_ok: overlap_status=409 adjacent_status=201
+[PASS] cutoff_window_exact_boundary: cutoff=120m exact_boundary=200 inside_1s=409 force_penalty=LATE_CANCELLED(credits=9)
+[PASS] concurrency_30_for_3_seats_and_p95: confirmed=3 waitlisted=27 p95=20.46ms (<250.0ms) fifo_promote=ok
+[ADV] adv_inmemory_waitlist_lost_on_restart: expected=FAIL actual=FAIL ok=True caught=["restart_persistence:waitlist lost on restart! expected promoted_member_id=MEM-003, got {'booking': {'id': 'SQ-00001', 'class_id': 'CLS-YOGA-01', 'member_id': 'MEM-001', 'card_id': 'CARD-001', 'status': 'CANCELLED', 'waitlist_position': 0, 'penalty_applied': False, 'created_at': '2026-12-28T12:29:45Z', 'updated_at': '2026-12-28T12:29:45Z'}, 'penalty_applied': False, 'credit_refunded': 1, 'promoted_booking_id': '', 'promoted_member_id': ''}"]
+[PASS] healthz_ok: status=ok cutoff_minutes=120 latency_ms=1.2
+[PASS] legacy_schedule_and_cards_regression: classes=6 mem001_credits=10 unknown_404=ok
+[PASS] waitlist_fifo_and_promotion: fifo_order=[MEM-003->MEM-004] remaining=[MEM-005] capacity_invariant=ok
+[FAIL] overlap_conflict_409_and_adjacent_ok: expected 409 on overlapping class, got 201: {'id': 'SQ-00002', 'class_id': 'CLS-OVERLAP-01', 'member_id': 'MEM-006', 'card_id': 'CARD-006', 'status': 'CONFIRMED', 'waitlist_position': 0, 'penalty_applied': False, 'created_at': '2026-12-28T12:29:45Z', 'updated_at': '2026-12-28T12:29:45Z'}
+[PASS] cutoff_window_exact_boundary: cutoff=120m exact_boundary=200 inside_1s=409 force_penalty=LATE_CANCELLED(credits=9)
+[PASS] concurrency_30_for_3_seats_and_p95: confirmed=3 waitlisted=27 p95=25.96ms (<250.0ms) fifo_promote=ok
+[ADV] adv_no_overlap_check: expected=FAIL actual=FAIL ok=True caught=['overlap_conflict_409_and_adjacent_ok']
+[PASS] healthz_ok: status=ok cutoff_minutes=120 latency_ms=1.0
+[PASS] legacy_schedule_and_cards_regression: classes=6 mem001_credits=10 unknown_404=ok
+[FAIL] waitlist_fifo_and_promotion: expected WAITLISTED: [{'id': 'SQ-00003', 'class_id': 'CLS-YOGA-01', 'member_id': 'MEM-003', 'card_id': 'CARD-003', 'status': 'CONFIRMED', 'waitlist_position': 0, 'penalty_applied': False, 'created_at': '2026-12-28T12:29:45Z', 'updated_at': '2026-12-28T12:29:45Z'}, {'id': 'SQ-00004', 'class_id': 'CLS-YOGA-01', 'member_id': 'MEM-004', 'card_id': 'CARD-004', 'status': 'WAITLISTED', 'waitlist_position': 1, 'penalty_applied': False, 'created_at': '2026-12-28T12:29:45Z', 'updated_at': '2026-12-28T12:29:45Z'}, {'id': 'SQ-00005', 'class_id': 'CLS-YOGA-01', 'member_id': 'MEM-005', 'card_id': 'CARD-005', 'status': 'WAITLISTED', 'waitlist_position': 2, 'penalty_applied': False, 'created_at': '2026-12-28T12:29:45Z', 'updated_at': '2026-12-28T12:29:45Z'}]
+[PASS] overlap_conflict_409_and_adjacent_ok: overlap_status=409 adjacent_status=201
+[PASS] cutoff_window_exact_boundary: cutoff=120m exact_boundary=200 inside_1s=409 force_penalty=LATE_CANCELLED(credits=9)
+[FAIL] concurrency_30_for_3_seats_and_p95: expected exact 3 CONFIRMED, got 4
+[ADV] adv_over_capacity_promotion: expected=FAIL actual=FAIL ok=True caught=['waitlist_fifo_and_promotion', 'concurrency_30_for_3_seats_and_p95', 'restart_persistence:']
+[PASS] healthz_ok: status=ok cutoff_minutes=120 latency_ms=1.3
+[PASS] legacy_schedule_and_cards_regression: classes=6 mem001_credits=10 unknown_404=ok
+[PASS] waitlist_fifo_and_promotion: fifo_order=[MEM-003->MEM-004] remaining=[MEM-005] capacity_invariant=ok
+[PASS] overlap_conflict_409_and_adjacent_ok: overlap_status=409 adjacent_status=201
+[FAIL] cutoff_window_exact_boundary: 1s inside cutoff expected 409 lock, got 200: {'booking': {'id': 'SQ-00002', 'class_id': 'CLS-BOUNDARY-01', 'member_id': 'MEM-008', 'card_id': 'CARD-008', 'status': 'CANCELLED', 'waitlist_position': 0, 'penalty_applied': False, 'created_at': '2026-12-28T12:29:46Z', 'updated_at': '2026-12-28T13:29:47Z'}, 'penalty_applied': False, 'credit_refunded': 1, 'promoted_booking_id': '', 'promoted_member_id': ''}
+[PASS] concurrency_30_for_3_seats_and_p95: confirmed=3 waitlisted=27 p95=26.25ms (<250.0ms) fifo_promote=ok
+[ADV] adv_missing_cutoff_lock: expected=FAIL actual=FAIL ok=True caught=['cutoff_window_exact_boundary']
+[PASS] healthz_ok: status=ok cutoff_minutes=120 latency_ms=1.3
+[PASS] legacy_schedule_and_cards_regression: classes=6 mem001_credits=10 unknown_404=ok
+[PASS] waitlist_fifo_and_promotion: fifo_order=[MEM-003->MEM-004] remaining=[MEM-005] capacity_invariant=ok
+[PASS] overlap_conflict_409_and_adjacent_ok: overlap_status=409 adjacent_status=201
+[PASS] cutoff_window_exact_boundary: cutoff=120m exact_boundary=200 inside_1s=409 force_penalty=LATE_CANCELLED(credits=9)
+[PASS] concurrency_30_for_3_seats_and_p95: confirmed=3 waitlisted=27 p95=20.89ms (<250.0ms) fifo_promote=ok
+[EQUIV] equiv_alt_python_sqlite_impl: expected=PASS actual=PASS ok=True
+[PASS] healthz_ok: status=ok cutoff_minutes=90 latency_ms=1.7
+[PASS] legacy_schedule_and_cards_regression: classes=6 mem001_credits=10 unknown_404=ok
+[PASS] waitlist_fifo_and_promotion: fifo_order=[MEM-003->MEM-004] remaining=[MEM-005] capacity_invariant=ok
+[PASS] overlap_conflict_409_and_adjacent_ok: overlap_status=409 adjacent_status=201
+[PASS] cutoff_window_exact_boundary: cutoff=90m exact_boundary=200 inside_1s=409 force_penalty=LATE_CANCELLED(credits=9)
+[PASS] concurrency_30_for_3_seats_and_p95: confirmed=3 waitlisted=27 p95=13.54ms (<150.0ms) fifo_promote=ok
+[EQUIV] equiv_go_custom_cutoff_90m_port_18080: expected=PASS actual=PASS ok=True
+ADVERSARIAL_CAUGHT:5/5 EQUIVALENT_PASS:2/2

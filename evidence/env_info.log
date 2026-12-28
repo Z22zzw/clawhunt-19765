@@ -1,0 +1,6 @@
+=== Environment Info ===
+Linux 7.0.0-58-generic x86_64
+go version go1.22.12 linux/amd64
+Python 3.12.3
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+docker: not installed in container

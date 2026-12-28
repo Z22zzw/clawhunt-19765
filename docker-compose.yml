@@ -1,0 +1,87 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-gym_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-gym_local_placeholder_pass}
+      POSTGRES_DB: ${POSTGRES_DB:-gym_booking}
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./reference/migrations/001_initial_schema.sql:/docker-entrypoint-initdb.d/001_initial_schema.sql:ro
+      - ./reference/migrations/002_waitlist_and_status.sql:/docker-entrypoint-initdb.d/002_waitlist_and_status.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-gym_user} -d ${POSTGRES_DB:-gym_booking}"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+
+  booking-service:
+    build:
+      context: ./reference
+      dockerfile: ../Dockerfile
+      args:
+        SERVICE_CMD: booking-service
+    environment:
+      STORAGE_BACKEND: postgres
+      DATABASE_URL: postgres://${POSTGRES_USER:-gym_user}:${POSTGRES_PASSWORD:-gym_local_placeholder_pass}@postgres:5432/${POSTGRES_DB:-gym_booking}?sslmode=disable
+      BOOKING_SERVICE_ADDR: ":8081"
+      CANCEL_CUTOFF_MINUTES: ${CANCEL_CUTOFF_MINUTES:-120}
+      SEED: ${SEED:-19765}
+      ENABLE_TEST_CLOCK: ${ENABLE_TEST_CLOCK:-true}
+    ports:
+      - "8081:8081"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8081/healthz"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+
+  waitlist-worker:
+    build:
+      context: ./reference
+      dockerfile: ../Dockerfile
+      args:
+        SERVICE_CMD: waitlist-worker
+    environment:
+      WAITLIST_WORKER_ADDR: ":8082"
+      BOOKING_SERVICE_URL: http://booking-service:8081
+      WORKER_POLL_MS: ${WORKER_POLL_MS:-300}
+    ports:
+      - "8082:8082"
+    depends_on:
+      booking-service:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8082/healthz"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+
+  class-api:
+    build:
+      context: ./reference
+      dockerfile: ../Dockerfile
+      args:
+        SERVICE_CMD: class-api
+    environment:
+      CLASS_API_ADDR: ":8080"
+      BOOKING_SERVICE_URL: http://booking-service:8081
+      WAITLIST_WORKER_URL: http://waitlist-worker:8082
+      CANCEL_CUTOFF_MINUTES: ${CANCEL_CUTOFF_MINUTES:-120}
+      SEED: ${SEED:-19765}
+    ports:
+      - "8080:8080"
+    depends_on:
+      booking-service:
+        condition: service_healthy
+      waitlist-worker:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/healthz"]
+      interval: 3s
+      timeout: 3s
+      retries: 15

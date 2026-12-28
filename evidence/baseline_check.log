@@ -1,0 +1,21 @@
+=== [1/2] Workspace Baseline Unit Tests (go test -race -v ./...) ===
+?   	clawhunt-19765/gym-booking/cmd/booking-service	[no test files]
+?   	clawhunt-19765/gym-booking/cmd/waitlist-worker	[no test files]
+?   	clawhunt-19765/gym-booking/internal/config	[no test files]
+?   	clawhunt-19765/gym-booking/cmd/class-api	[no test files]
+?   	clawhunt-19765/gym-booking/internal/model	[no test files]
+?   	clawhunt-19765/gym-booking/internal/store	[no test files]
+=== RUN   TestBaselineDirectBookingAndCardQuery
+--- PASS: TestBaselineDirectBookingAndCardQuery (0.01s)
+PASS
+ok  	clawhunt-19765/gym-booking/internal/httpapi	(cached)
+
+=== [2/2] Black-box Verifier Against Pre-Change Workspace Baseline ===
+BLACKBOX:FAIL (2/6)
+[PASS] healthz_ok: status=ok cutoff_minutes=120 latency_ms=34.6
+[PASS] legacy_schedule_and_cards_regression: classes=6 mem001_credits=10 unknown_404=ok
+[FAIL] waitlist_fifo_and_promotion: MEM-003 book expected 201, got 409: {'code': 'CLASS_FULL', 'message': 'class is full'}
+[FAIL] overlap_conflict_409_and_adjacent_ok: expected 409 on overlapping class, got 201: {'id': 'BK-00002', 'class_id': 'CLS-OVERLAP-01', 'member_id': 'MEM-006', 'card_id': 'CARD-006', 'status': 'CONFIRMED', 'waitlist_position': 0, 'penalty_applied': False, 'created_at': '2026-12-28T12:29:32.877671169Z', 'updated_at': '2026-12-28T12:29:32.877671169Z'}
+[FAIL] cutoff_window_exact_boundary: 1s inside cutoff expected 409 lock, got 200: {'booking': {'id': 'BK-00002', 'class_id': 'CLS-BOUNDARY-01', 'member_id': 'MEM-008', 'card_id': 'CARD-008', 'status': 'CANCELLED', 'waitlist_position': 0, 'penalty_applied': False, 'created_at': '2026-12-28T12:29:32.882692217Z', 'updated_at': '2026-12-28T12:29:32.885727269Z'}, 'penalty_applied': False, 'credit_refunded': 1}
+[FAIL] concurrency_30_for_3_seats_and_p95: expected all 30 requests 201, got statuses={201, 409}
+baseline_blackbox_exit_code=1 (expected non-zero before requirement change)
