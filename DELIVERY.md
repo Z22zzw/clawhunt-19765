@@ -4,7 +4,7 @@
 
 - **订单编号**：`#19765` — `[客户代发] B5 需求变更·Go 微服务·中等·#10752`（健身房团课预约与候补自动递补服务）
 - **公开 GitHub 仓库**：`https://github.com/Z22zzw/clawhunt-19765`（`main` 分支，匿名可克隆与访问）
-- **最终交付 Commit（HEAD）**：`PENDING_HEAD`（待 Muse 建仓推送后回填；含完整题包源码、参考实现、独立黑盒/对抗验证器、`go.mod`/`go.sum` 锁文件、`artifacts/` 与 `evidence/` 真实原始输出）
+- **最终交付 Commit（HEAD）**：`95fc9c3573a68e12d6ad068a610a589f3df07349`（待 Muse 建仓推送后回填；含完整题包源码、参考实现、独立黑盒/对抗验证器、`go.mod`/`go.sum` 锁文件、`artifacts/` 与 `evidence/` 真实原始输出）
 - **验证环境版本**（原始输出见 `artifacts/env_info.log`）：
   - OS: `Linux 7.0.0-58-generic x86_64`
   - Go: `go version go1.22.12 linux/amd64`（隔离官方 Go 1.22 工具链真实编译与 `-race` 并发检测）
